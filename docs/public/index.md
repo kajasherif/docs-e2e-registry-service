@@ -7,7 +7,7 @@ This page is test content for the docs pipeline.
 
 ## Status
 
-E2E marker: updated 2026-12-07T17:09:30Z
+E2E marker: full chain 2026-12-07T17:32:01Z
 
 ```mermaid
 flowchart LR
