@@ -1,0 +1,28 @@
+# Copy to <service-repo>/.github/workflows/notify-docs.yml
+# Tells inflow-platform-docs-repo to resync when public docs change on the published branch.
+# Needs the org secret DOCS_DISPATCH_TOKEN: a fine-grained token with "Contents: read and write"
+# on inflow-platform-docs-repo only (repository_dispatch requires write on the target repo).
+name: notify-docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/public/**"
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger docs sync
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+          # Org or repo variable; set it only to point a test repo at a test docs repo.
+          DOCS_REPO: ${{ vars.DOCS_REPO || 'iNextLabs/inflow-platform-docs-repo' }}
+        run: |
+          gh api "repos/$DOCS_REPO/dispatches" \
+            -f event_type=docs-updated \
+            -f "client_payload[repo]=${{ github.repository }}" \
+            -f "client_payload[ref]=${{ github.ref_name }}"
