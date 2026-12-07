@@ -238,7 +238,7 @@ This page is test content for the docs pipeline.
 
 ## Status
 
-E2E marker: Kaja live test 1 2026-12-07T17:32:01Z
+E2E marker: handbook rename 2026-12-07T18:24:52Z
 
 ```mermaid
 flowchart LR
